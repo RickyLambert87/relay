@@ -151,30 +151,133 @@ Starts the local Inngest dev server so clicking **Fire Signal** executes workflo
 
 ---
 
-## Environment Variables Reference
+## Environment Variables Guide (Plain-English Walkthrough)
 
-### Core (Required)
+### What is a `.env` file?
 
-| Variable | Purpose |
+Think of `.env` as a **private settings sheet** stored only on your own computer. It holds passwords, secret keys, and web addresses that Relay needs behind the scenes. It is listed in `.gitignore`, so Git will never upload your secrets publicly.
+
+- **How to edit it:** Open the `Relay` folder in your editor (such as VS Code or Antigravity), click the `.env` file you created in Step 2, and paste each value inside the quotation marks (`"like-this"`).
+- **Important:** Never add spaces around the `=` sign, and restart `npm run dev` whenever you edit `.env` so Relay picks up the changes.
+
+> **Where do OpenAI, Anthropic (Claude), and Gemini API keys go?**  
+> They do **not** go in `.env`. Once Relay is running and you sign in, open the **Vault** tab on the left dock and add your AI keys there — Relay encrypts and stores them per user automatically.
+
+---
+
+### Part 1 — The 5 Core Settings (Required to Start Relay)
+
+You only need these **5 settings** to run Relay on your computer, create an account, build workflows, and use Local Mac AI. You can leave everything else in `.env` blank at first.
+
+#### 1. `DATABASE_URL`
+- **What it is:** The address of your PostgreSQL database — Relay's filing cabinet for user accounts, saved workflows, encrypted keys, and run history.
+- **How to get it (choose Option A or Option B):**
+  - **Option A — Free cloud database (easiest for beginners, e.g. Neon or Supabase):**
+    1. Create a free account at **neon.tech** (or **supabase.com**) and create a new project named `relay`.
+    2. Click **Connect** and copy the **PostgreSQL connection string** (it starts with `postgresql://...`).
+    3. Paste it inside the quotes for `DATABASE_URL="..."`.
+  - **Option B — Local PostgreSQL on your own computer:**
+    1. Install PostgreSQL (or Postgres.app on Mac) and create an empty database named `relay`.
+    2. Use this format (replacing `postgres:postgres` with your database username and password):
+       `DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5432/relay"`
+- **If left blank:** Relay cannot start or save any data.
+
+#### 2. `ENCRYPTION_KEY`
+- **What it is:** A private master padlock key Relay uses to scramble your API keys before saving them in the database.
+- **How to create it:** Open **Terminal** and run:
+
+```bash
+openssl rand -hex 32
+```
+
+Copy the 64-character result and paste it into `ENCRYPTION_KEY="..."`.
+- **Important warning:** Generate this **once** and keep a safe copy. If you change it later, Relay will no longer be able to unlock credentials saved with the old key.
+
+#### 3. `BETTER_AUTH_SECRET`
+- **What it is:** A private security stamp Relay uses to verify that logged-in browser sessions are genuinely yours (preventing forged logins).
+- **How to create it:** Open **Terminal** and run:
+
+```bash
+openssl rand -base64 32
+```
+
+Copy the result and paste it into `BETTER_AUTH_SECRET="..."`.
+
+#### 4. `BETTER_AUTH_URL`
+- **What it is:** The web address where Relay handles sign-in and sign-out requests.
+- **What to enter:**
+  - Running on your own computer: keep `"http://127.0.0.1:3000"` (`127.0.0.1` is your computer's private local address and `3000` is the port Relay uses).
+  - Published online later: change it to your live domain (for example `"https://relay.yourdomain.com"`).
+
+#### 5. `NEXT_PUBLIC_APP_URL`
+- **What it is:** The web address Relay shows when you copy webhook links from trigger nodes.
+- **What to enter:**
+  - Running locally: keep `"http://127.0.0.1:3000"`.
+  - Testing external webhooks with ngrok or deployed online: set it to your public `https://...` URL.
+
+---
+
+### Part 2 — Optional Settings (Skip Until You Need Them)
+
+Every group below is **completely optional**. Relay works smoothly with email/password login and Local Mac AI without setting any of these.
+
+#### A. Google Form Trigger (`GOOGLE_FORM_WEBHOOK_SECRET`)
+*Skip this unless you want a Google Form submission to start a workflow automatically.*
+
+- **What it is:** A shared secret passcode sent by your Google Form script so strangers cannot trigger your workflow by guessing the URL.
+- **How to create it:** Run this in **Terminal**:
+
+```bash
+openssl rand -hex 24
+```
+
+1. Paste the output into `GOOGLE_FORM_WEBHOOK_SECRET="..."` in `.env`.
+2. Paste that exact same value into `WEBHOOK_SECRET` inside the Google Apps Script copied from Relay's **Google Form** trigger node.
+
+#### B. Stripe Payment Trigger (`STRIPE_WEBHOOK_SECRET`)
+*Skip this unless you want Stripe payment events (such as a completed sale) to start a workflow.*
+
+- **What it is:** A signing secret from Stripe that lets Relay mathematically verify a payment event genuinely came from Stripe.
+- **Where to get it:**
+  1. Log in to your **Stripe Dashboard** and open **Developers → Webhooks**.
+  2. Click **Add endpoint**, paste the Stripe webhook URL copied from Relay's **Stripe Event** node, and pick the events you want (for example `payment_intent.succeeded`).
+  3. Click **Reveal** under **Signing secret** (starts with `whsec_...`) and paste it into `STRIPE_WEBHOOK_SECRET="..."`.
+
+#### C. Social Sign-In Buttons — GitHub & Google
+*Skip this if you are happy signing in with email and password.*
+
+- **GitHub Sign-In (`GITHUB_CLIENT_ID` & `GITHUB_CLIENT_SECRET`):**
+  1. On GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
+  2. Set **Homepage URL** to `http://127.0.0.1:3000`.
+  3. Set **Authorization callback URL** to `http://127.0.0.1:3000/api/auth/callback/github`.
+  4. Copy the **Client ID** into `GITHUB_CLIENT_ID` and generate a **Client Secret** for `GITHUB_CLIENT_SECRET`.
+
+- **Google Sign-In (`GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET`):**
+  1. Open **Google Cloud Console → APIs & Services → Credentials → Create Credentials → OAuth client ID** (choose **Web application**).
+  2. Under **Authorized redirect URIs**, add `http://127.0.0.1:3000/api/auth/callback/google`.
+  3. Copy the **Client ID** and **Client Secret** into `.env`.
+
+#### D. Paid Subscriptions via Polar.sh (Off by Default)
+*Skip this for personal or self-hosted use — billing is turned off by default so you can create unlimited workflows for free.*
+
+| Variable | Plain-English Meaning |
 | --- | --- |
-| `DATABASE_URL` | PostgreSQL connection string. |
-| `ENCRYPTION_KEY` | 32-byte hex secret used to encrypt credentials in the vault. |
-| `BETTER_AUTH_SECRET` | Random secret used by Better Auth to sign user sessions. |
-| `BETTER_AUTH_URL` | Base URL for authentication callbacks (e.g. `http://127.0.0.1:3000`). |
-| `NEXT_PUBLIC_APP_URL` | Public URL displayed when copying webhook endpoints from trigger nodes. |
+| `ENABLE_BILLING` | Leave as `"false"` for free/local use. Change to `"true"` only if you want to require a paid Polar subscription to create workflows and credentials. |
+| `NEXT_PUBLIC_ENABLE_BILLING` | Must match `ENABLE_BILLING` (`"false"` or `"true"`) so the sidebar knows whether to show Upgrade / Billing buttons. |
+| `POLAR_ACCESS_TOKEN` | Your API access token from **Polar.sh → Settings → Developers**. |
+| `POLAR_PRODUCT_ID` | The ID of the Pro subscription product you created inside Polar.sh. |
+| `POLAR_SERVER` | Use `"sandbox"` while testing fake payments, or `"production"` for real payments. |
+| `POLAR_SUCCESS_URL` | Where Polar sends users after checkout succeeds (default `"http://127.0.0.1:3000/workflows"`). |
 
-### Optional Integrations
+#### E. Production Runner, Local Webhook Tunnel & Error Tracking
+*Skip all of these while getting started locally.*
 
-| Variable | When You Need It |
+| Variable | Plain-English Meaning & When You Need It |
 | --- | --- |
-| `GOOGLE_FORM_WEBHOOK_SECRET` | Required when using the **Google Form** trigger (`x-relay-secret` header). |
-| `STRIPE_WEBHOOK_SECRET` | Required when using the **Stripe Event** trigger (`whsec_...` from Stripe Dashboard). |
-| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | Enables **Continue with GitHub** sign-in. |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Enables **Continue with Google** sign-in. |
-| `ENABLE_BILLING` / `NEXT_PUBLIC_ENABLE_BILLING` | Set both to `"true"` alongside `POLAR_ACCESS_TOKEN` and `POLAR_PRODUCT_ID` to enable Polar.sh subscriptions (off by default). |
-| `INNGEST_EVENT_KEY` / `INNGEST_SIGNING_KEY` | Required only when deploying to production Inngest. |
-| `NGROK_URL` | Optional static ngrok URL for testing external webhooks locally via `npm run dev:all`. |
-| `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | Optional error tracking (disabled when blank). |
+| `INNGEST_EVENT_KEY` & `INNGEST_SIGNING_KEY` | **Not needed locally** (when using `npm run inngest:dev`). Only needed when deploying Relay live using **Inngest Cloud** (found in your Inngest Cloud dashboard under *Manage → Keys*). |
+| `NGROK_URL` | An **ngrok** tunnel creates a temporary public `https://` web address that forwards to your laptop so external services (like Stripe or Google Forms) can reach your computer while testing locally. Leave blank unless you use `npm run dev:all` with a static ngrok domain. |
+| `SENTRY_DSN` & `NEXT_PUBLIC_SENTRY_DSN` | Optional crash-reporting address from **sentry.io**. Leave blank to keep error reporting completely off. |
+| `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | Optional Sentry build settings used only if you want production builds to upload source maps to your own Sentry account. |
 
 ---
 
