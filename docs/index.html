@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relay — Nocturne Console</title>
+  <meta name="description" content="Relay — analog-inspired visual workflow automation studio with Local Mac AI and cloud models." />
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600;700&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="console-shell">
+    <!-- Slim Broadcast Channel-Strip Rail -->
+    <aside class="channel-dock" aria-label="Console channels">
+      <button type="button" class="dock-brand" data-nav="canvas" aria-label="Relay console">
+        <!-- Custom Inline SVG Mark: Rotary Brass Relay Dial -->
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <circle cx="19" cy="19" r="17" fill="#221E1A" stroke="#E09132" stroke-width="1.6"/>
+          <circle cx="19" cy="19" r="10" fill="#12100E" stroke="#4D4339" stroke-width="1.2"/>
+          <path d="M19 19 L26 12" stroke="#E09132" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="19" cy="19" r="2.8" fill="#F3ECE1"/>
+          <circle cx="10" cy="26" r="2.2" fill="#52C98A"/>
+          <circle cx="28" cy="26" r="2.2" fill="#E06D44"/>
+        </svg>
+      </button>
+
+      <button type="button" class="dock-btn" data-nav="canvas" aria-current="page"><span class="dock-pip"></span>Desk</button>
+      <button type="button" class="dock-btn" data-nav="flows"><span class="dock-pip"></span>Flows</button>
+      <button type="button" class="dock-btn" data-nav="vault"><span class="dock-pip"></span>Vault</button>
+      <button type="button" class="dock-btn" data-nav="runs"><span class="dock-pip"></span>VU Log</button>
+
+      <div class="dock-bottom">
+        <span class="local-led">127.0.0.1 LOCAL</span>
+        <button type="button" class="dock-btn" data-nav="auth"><span class="dock-pip"></span>Auth</button>
+      </div>
+    </aside>
+
+    <div class="console-main">
+      <!-- VIEW 1: BROADCAST DESK (Wide Signal Stage + Bottom Split Mixing Desk) -->
+      <section class="view active" id="view-canvas" aria-label="Broadcast Signal Desk">
+        <header class="deck-header">
+          <div class="deck-title-box">
+            <span class="deck-brand-word">RELAY</span>
+            <span style="color:var(--umber-hi);">/</span>
+            <label for="f-name" class="sr-only">Workflow name</label>
+            <input id="f-name" class="flow-input" value="Lead Triage Broadcast" />
+            <span class="filament-pill" id="save-pill">LOCKED · SAVED</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btn-pal">+ Patch Channel</button>
+            <button type="button" class="btn btn-sm" id="btn-save">Save</button>
+            <button type="button" class="btn btn-brass btn-sm" id="btn-run">▶ Fire Signal</button>
+          </div>
+        </header>
+
+        <div class="signal-stage">
+          <div class="rack-board">
+            <svg class="patch-svg" viewBox="0 0 980 290" aria-hidden="true">
+              <path id="cb-1" class="cable" d="M 218 82 H 264" />
+              <path id="cb-2" class="cable" d="M 472 82 H 532" />
+              <path id="cb-3" class="cable" d="M 368 134 V 178 H 532" />
+              <path id="cb-4" class="cable" d="M 740 82 H 758 V 136 H 774" />
+
+              <g transform="translate(478, 55)">
+                <rect class="cable-lbl-bg" width="48" height="18" rx="3"/>
+                <text x="24" y="12.5" text-anchor="middle" class="cable-lbl">VIP≥8</text>
+              </g>
+              <g transform="translate(402, 169)">
+                <rect class="cable-lbl-bg" width="76" height="18" rx="3"/>
+                <text x="38" y="12.5" text-anchor="middle" class="cable-lbl">ALL LEADS</text>
+              </g>
+            </svg>
+
+            <button type="button" class="rack-node" data-nid="trg" style="left:10px; top:26px; --glow:var(--brass);">
+              <div class="rn-top"><span class="rn-ch">CH-01 TRIGGER</span><span class="rn-led tabular" data-st="trg">STBY</span></div>
+              <p class="rn-title">Google Form</p>
+              <p class="rn-sub">Signed x-relay-secret hook</p>
+              <div class="rn-foot"><span>googleForm</span><span>HMAC ✓</span></div>
+            </button>
+
+            <button type="button" class="rack-node selected" data-nid="mlx" style="left:264px; top:26px; --glow:var(--mint);">
+              <div class="rn-top"><span class="rn-ch">CH-02 LOCAL AI</span><span class="rn-led tabular" data-st="mlx">STBY</span></div>
+              <p class="rn-title">Ollama · Qwen 2.5</p>
+              <p class="rn-sub">127.0.0.1 loopback triage</p>
+              <div class="rn-foot"><span>triage.score</span><span>FREE</span></div>
+            </button>
+
+            <button type="button" class="rack-node" data-nid="cld" style="left:532px; top:26px; --glow:var(--coral);">
+              <div class="rn-top"><span class="rn-ch">CH-03 CLOUD AI</span><span class="rn-led tabular" data-st="cld">STBY</span></div>
+              <p class="rn-title">Claude Sonnet 4.5</p>
+              <p class="rn-sub">VIP reply composition</p>
+              <div class="rn-foot"><span>vipDraft.text</span><span>VAULT</span></div>
+            </button>
+
+            <button type="button" class="rack-node" data-nid="dsc" style="left:532px; top:160px; --glow:var(--brass);">
+              <div class="rn-top"><span class="rn-ch">CH-04 OUTBOUND</span><span class="rn-led tabular" data-st="dsc">STBY</span></div>
+              <p class="rn-title">Discord &amp; Slack</p>
+              <p class="rn-sub">Verified channel dispatch</p>
+              <div class="rn-foot"><span>dispatch.ok</span><span>SSRF ✓</span></div>
+            </button>
+
+            <button type="button" class="rack-node" data-nid="slk" style="left:774px; top:82px; --glow:var(--mint);">
+              <div class="rn-top"><span class="rn-ch">CH-05 ARCHIVE</span><span class="rn-led tabular" data-st="slk">STBY</span></div>
+              <p class="rn-title">Slack VIP Desk</p>
+              <p class="rn-sub">Posts { text } to #sales</p>
+              <div class="rn-foot"><span>slackMsg</span><span>JSON</span></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Split Mixing Desk Inspector -->
+        <div class="mixing-desk" aria-label="Channel mixing desk">
+          <div class="desk-col">
+            <p class="desk-kicker" id="d-ch">CHANNEL 02 · LOCAL MAC AI</p>
+            <h2 class="desk-heading" id="d-title">Ollama · Qwen 2.5</h2>
+            <div class="field"><label for="d-var">Output Bus Variable</label><input id="d-var" class="input mono" value="triage" /></div>
+            <div class="field"><label for="d-model">Model / Endpoint</label><select id="d-model" class="select mono"></select></div>
+          </div>
+
+          <div class="desk-col desk-col-mid">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label for="d-tpl" class="desk-kicker" style="color:var(--linen);">SIGNAL TEMPLATE</label>
+              <div class="chip-bar">
+                <button type="button" class="brass-chip" data-ins="{{googleForm.respondentEmail}}">{{googleForm.respondentEmail}}</button>
+                <button type="button" class="brass-chip" data-ins="{{json googleForm.responses}}">{{json googleForm.responses}}</button>
+                <button type="button" class="brass-chip" data-ins="{{triage.score}}">{{triage.score}}</button>
+              </div>
+            </div>
+            <textarea id="d-tpl" class="textarea"></textarea>
+          </div>
+
+          <div class="desk-col">
+            <p class="desk-kicker" id="vu-head">LIVE VU TELEMETRY · READY</p>
+            <div class="vu-panel">
+              <div class="vu-row"><div class="vu-row-top"><span>CH-01 Trigger</span><span class="tabular" id="vt-1">12 ms</span></div><div class="vu-track"><div class="vu-fill brass" style="width:18%"></div></div></div>
+              <div class="vu-row"><div class="vu-row-top"><span>CH-02 Local AI</span><span class="tabular" id="vt-2">388 ms</span></div><div class="vu-track"><div class="vu-fill" style="width:52%"></div></div></div>
+              <div class="vu-row"><div class="vu-row-top"><span>CH-03 Claude</span><span class="tabular" id="vt-3">720 ms</span></div><div class="vu-track"><div class="vu-fill coral" style="width:84%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FLOWS -->
+      <section class="view" id="view-flows" aria-label="Workflows">
+        <div class="deck-page">
+          <div class="page-top">
+            <div><h1>Signal Channels</h1><p>Self-hosted automation decks with local loopback AI and zero paywalls.</p></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <label for="fq" class="sr-only">Filter flows</label>
+              <input id="fq" class="input mono" style="width:220px;" type="search" placeholder="Filter channels..." />
+              <button type="button" class="btn btn-brass" id="btn-nf">+ New Flow</button>
+            </div>
+          </div>
+          <div class="rack-list" id="f-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: CREDENTIALS VAULT -->
+      <section class="view" id="view-vault" aria-label="Credentials Vault">
+        <div class="deck-page">
+          <div class="page-top">
+            <div><h1>Encrypted Vault</h1><p>Write-only AES-256 keys. Secret strings are never returned to the console UI.</p></div>
+            <button type="button" class="btn btn-brass" id="btn-nc">+ Store Secret</button>
+          </div>
+          <div class="rack-list" id="v-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: VU-METER EXECUTIONS LOG -->
+      <section class="view" id="view-runs" aria-label="VU Execution Log">
+        <div class="deck-page">
+          <div class="page-top">
+            <div><h1>VU Execution Log</h1><p>Visual duration meters across active polling, completed signals, and blocked errors.</p></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" data-rf="all">All</button>
+              <button type="button" class="btn btn-sm" data-rf="ok">Success</button>
+              <button type="button" class="btn btn-sm" data-rf="run">Running</button>
+              <button type="button" class="btn btn-sm" data-rf="err">Failed</button>
+            </div>
+          </div>
+          <div class="rack-list" id="r-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: AUTH -->
+      <section class="view" id="view-auth" aria-label="Sign in">
+        <div class="auth-room">
+          <div class="auth-box">
+            <p class="desk-kicker" style="text-align:center;">NOCTURNE CONSOLE · RELAY</p>
+            <h1 style="font-family:var(--font-display); font-size:24px; text-align:center; margin:0;">Console Sign In</h1>
+            <form id="af" style="display:flex; flex-direction:column; gap:12px;">
+              <div class="field"><label for="ne">Email</label><input id="ne" class="input" type="email" placeholder="operator@relay.studio" required /></div>
+              <div class="field"><label for="np">Password (min 8 chars)</label><input id="np" class="input" type="password" placeholder="••••••••••••" minlength="8" required /></div>
+              <button type="submit" class="btn btn-brass" style="width:100%;">Unlock Console</button>
+            </form>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="btn btn-sm" data-oa="GitHub">GitHub</button>
+              <button type="button" class="btn btn-sm" data-oa="Google">Google</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="backdrop" id="pal-bg" role="dialog" aria-modal="true" aria-labelledby="ph">
+    <div class="sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="ph" style="font-family:var(--font-display); margin:0; font-size:18px;">Patch Channel</h2>
+        <button type="button" class="btn btn-sm" id="pal-x">Close</button>
+      </div>
+      <div id="pal-b" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

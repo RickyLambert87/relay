@@ -1,5 +1,7 @@
 # Relay
 
+**Live Interactive Preview:** [https://rickylambert87.github.io/relay/](https://rickylambert87.github.io/relay/)
+
 **Relay** is a visual workflow automation studio for connecting triggers, private Local Mac AI models, cloud AI providers, HTTP APIs, Discord, and Slack on an interactive node canvas.
 
 Built with the **Nocturne Console** visual design system, Relay lets you design multi-step automations, store encrypted credentials, run workflows on demand or via signed webhooks, and monitor every execution in real time.
