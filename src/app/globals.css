@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ==========================================================================
+   Relay — Warm Alabaster Light Theme
+   ========================================================================== */
+:root {
+  --radius: 0.625rem;
+  --background: #f4f5f7;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #b45309;
+  --primary-foreground: #ffffff;
+  --secondary: #eaedf1;
+  --secondary-foreground: #1e293b;
+  --muted: #eef1f5;
+  --muted-foreground: #526074;
+  --accent: #e5e9ef;
+  --accent-foreground: #0f172a;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: rgba(15, 23, 42, 0.11);
+  --input: rgba(15, 23, 42, 0.14);
+  --ring: #b45309;
+
+  --sidebar: #eaedf1;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #b45309;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: rgba(15, 23, 42, 0.1);
+  --sidebar-ring: #b45309;
+
+  --chart-1: #b45309;
+  --chart-2: #047857;
+  --chart-3: #6d28d9;
+  --chart-4: #0369a1;
+  --chart-5: #475569;
+
+  /* Relay semantic category accents */
+  --cat-trigger: #b45309;
+  --cat-local-ai: #047857;
+  --cat-cloud-ai: #6d28d9;
+  --cat-action: #0369a1;
+  --canvas-dot: rgba(15, 23, 42, 0.14);
+}
+
+/* ==========================================================================
+   Relay — Obsidian Signal Studio Dark Theme (Default)
+   ========================================================================== */
+.dark {
+  --background: #0c0f14;
+  --foreground: #eef2f7;
+  --card: #161d27;
+  --card-foreground: #eef2f7;
+  --popover: #161d27;
+  --popover-foreground: #eef2f7;
+  --primary: #f59e0b;
+  --primary-foreground: #0c0f14;
+  --secondary: #1d2634;
+  --secondary-foreground: #eef2f7;
+  --muted: #161d27;
+  --muted-foreground: #8f9eb3;
+  --accent: #1d2634;
+  --accent-foreground: #eef2f7;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(226, 232, 240, 0.1);
+  --input: rgba(226, 232, 240, 0.14);
+  --ring: #f59e0b;
+
+  --sidebar: #11161e;
+  --sidebar-foreground: #eef2f7;
+  --sidebar-primary: #f59e0b;
+  --sidebar-primary-foreground: #0c0f14;
+  --sidebar-accent: #161d27;
+  --sidebar-accent-foreground: #eef2f7;
+  --sidebar-border: rgba(226, 232, 240, 0.08);
+  --sidebar-ring: #f59e0b;
+
+  --chart-1: #f59e0b;
+  --chart-2: #34d399;
+  --chart-3: #a78bfa;
+  --chart-4: #38bdf8;
+  --chart-5: #94a3b8;
+
+  /* Relay semantic category accents */
+  --cat-trigger: #f59e0b;
+  --cat-local-ai: #34d399;
+  --cat-cloud-ai: #a78bfa;
+  --cat-action: #38bdf8;
+  --canvas-dot: rgba(148, 163, 184, 0.18);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
+  }
+}
+
+/* Scoped border spinner (replaces global @keyframes spin hijack) */
+@keyframes relay-border-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.relay-border-spinner {
+  animation: relay-border-spin 2s linear infinite;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140%;
+  aspect-ratio: 1;
+  transform-origin: center;
+}
+
+/* Selected React Flow node highlight (uses data-slot instead of duplicate IDs) */
+.react-flow__node.selected [data-slot="base-node"] {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent),
+    0 8px 20px rgba(0, 0, 0, 0.28);
+  border-color: var(--primary);
+}
+
+/* React Flow Dark/Light control surfaces */
+.react-flow__controls {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.react-flow__controls-button {
+  background: var(--card) !important;
+  color: var(--foreground) !important;
+  border-bottom: 1px solid var(--border) !important;
+  fill: currentColor !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--accent) !important;
+}
+
+.react-flow__minimap {
+  background: var(--sidebar) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* Decorative motion & reduced-motion accessibility switches */
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
