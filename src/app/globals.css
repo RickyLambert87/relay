@@ -1,13 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-azeret-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -38,113 +37,79 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 3px);
 }
 
 /* ==========================================================================
-   Relay — Warm Alabaster Light Theme
+   Relay — Nocturne Console (Single Signature Mood)
+   Warm Roasted Espresso · Smoked Walnut · Gunmetal Bronze · Tungsten Brass
    ========================================================================== */
 :root {
-  --radius: 0.625rem;
-  --background: #f4f5f7;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #b45309;
-  --primary-foreground: #ffffff;
-  --secondary: #eaedf1;
-  --secondary-foreground: #1e293b;
-  --muted: #eef1f5;
-  --muted-foreground: #526074;
-  --accent: #e5e9ef;
-  --accent-foreground: #0f172a;
-  --destructive: #b91c1c;
-  --destructive-foreground: #ffffff;
-  --border: rgba(15, 23, 42, 0.11);
-  --input: rgba(15, 23, 42, 0.14);
-  --ring: #b45309;
+  color-scheme: dark;
+  --radius: 0.4375rem;
 
-  --sidebar: #eaedf1;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #b45309;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: rgba(15, 23, 42, 0.1);
-  --sidebar-ring: #b45309;
+  --background: #12100e;
+  --foreground: #f3ece1;
+  --card: #221e1a;
+  --card-foreground: #f3ece1;
+  --popover: #1a1714;
+  --popover-foreground: #f3ece1;
 
-  --chart-1: #b45309;
-  --chart-2: #047857;
-  --chart-3: #6d28d9;
-  --chart-4: #0369a1;
-  --chart-5: #475569;
+  --primary: #e09132;
+  --primary-foreground: #12100e;
+  --secondary: #2b2620;
+  --secondary-foreground: #f3ece1;
+  --muted: #1a1714;
+  --muted-foreground: #b8ac9b;
+  --accent: #2b2620;
+  --accent-foreground: #f3ece1;
 
-  /* Relay semantic category accents */
-  --cat-trigger: #b45309;
-  --cat-local-ai: #047857;
-  --cat-cloud-ai: #6d28d9;
-  --cat-action: #0369a1;
-  --canvas-dot: rgba(15, 23, 42, 0.14);
-}
+  --destructive: #e06d44;
+  --destructive-foreground: #12100e;
+  --border: #362f28;
+  --input: #4d4339;
+  --ring: #e09132;
 
-/* ==========================================================================
-   Relay — Obsidian Signal Studio Dark Theme (Default)
-   ========================================================================== */
-.dark {
-  --background: #0c0f14;
-  --foreground: #eef2f7;
-  --card: #161d27;
-  --card-foreground: #eef2f7;
-  --popover: #161d27;
-  --popover-foreground: #eef2f7;
-  --primary: #f59e0b;
-  --primary-foreground: #0c0f14;
-  --secondary: #1d2634;
-  --secondary-foreground: #eef2f7;
-  --muted: #161d27;
-  --muted-foreground: #8f9eb3;
-  --accent: #1d2634;
-  --accent-foreground: #eef2f7;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: rgba(226, 232, 240, 0.1);
-  --input: rgba(226, 232, 240, 0.14);
-  --ring: #f59e0b;
+  --sidebar: #1a1714;
+  --sidebar-foreground: #f3ece1;
+  --sidebar-primary: #e09132;
+  --sidebar-primary-foreground: #12100e;
+  --sidebar-accent: #221e1a;
+  --sidebar-accent-foreground: #f3ece1;
+  --sidebar-border: #362f28;
+  --sidebar-ring: #e09132;
 
-  --sidebar: #11161e;
-  --sidebar-foreground: #eef2f7;
-  --sidebar-primary: #f59e0b;
-  --sidebar-primary-foreground: #0c0f14;
-  --sidebar-accent: #161d27;
-  --sidebar-accent-foreground: #eef2f7;
-  --sidebar-border: rgba(226, 232, 240, 0.08);
-  --sidebar-ring: #f59e0b;
+  --chart-1: #e09132;
+  --chart-2: #52c98a;
+  --chart-3: #e06d44;
+  --chart-4: #b8ac9b;
+  --chart-5: #4d4339;
 
-  --chart-1: #f59e0b;
-  --chart-2: #34d399;
-  --chart-3: #a78bfa;
-  --chart-4: #38bdf8;
-  --chart-5: #94a3b8;
-
-  /* Relay semantic category accents */
-  --cat-trigger: #f59e0b;
-  --cat-local-ai: #34d399;
-  --cat-cloud-ai: #a78bfa;
-  --cat-action: #38bdf8;
-  --canvas-dot: rgba(148, 163, 184, 0.18);
+  /* Nocturne Console analog signal channels */
+  --cat-trigger: #e09132;
+  --cat-local-ai: #52c98a;
+  --cat-cloud-ai: #e06d44;
+  --cat-action: #e09132;
+  --console-walnut: #1a1714;
+  --console-umber: #4d4339;
+  --console-coral-text: #f2796b;
+  --canvas-dot: rgba(224, 145, 50, 0.16);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/60;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-syne), sans-serif;
   }
   button:not([disabled]),
   [role="button"]:not([disabled]) {
@@ -152,7 +117,17 @@
   }
 }
 
-/* Scoped border spinner (replaces global @keyframes spin hijack) */
+.font-display {
+  font-family: var(--font-syne), sans-serif;
+}
+
+.nocturne-grid {
+  background-color: var(--background);
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Scoped border spinner for running rack modules */
 @keyframes relay-border-spin {
   from {
     transform: translate(-50%, -50%) rotate(0deg);
@@ -172,54 +147,55 @@
   transform-origin: center;
 }
 
-/* Selected React Flow node highlight (uses data-slot instead of duplicate IDs) */
+/* Selected React Flow rack module highlight */
 .react-flow__node.selected [data-slot="base-node"] {
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent),
-    0 8px 20px rgba(0, 0, 0, 0.28);
+    0 0 0 2px rgba(224, 145, 50, 0.35),
+    0 12px 28px rgba(0, 0, 0, 0.55);
   border-color: var(--primary);
 }
 
-/* React Flow Dark/Light control surfaces */
+/* Analog broadcast patch cables & controls */
+.react-flow__edge-path {
+  stroke: #4d4339;
+  stroke-width: 2.25;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #e09132;
+}
+
 .react-flow__controls {
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius-md) !important;
+  border: 1px solid #4d4339;
+  border-radius: 6px;
   overflow: hidden;
-  box-shadow: none !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
 .react-flow__controls-button {
-  background: var(--card) !important;
-  color: var(--foreground) !important;
-  border-bottom: 1px solid var(--border) !important;
-  fill: currentColor !important;
+  background: #221e1a;
+  color: #f3ece1;
+  border-bottom: 1px solid #362f28;
+  fill: currentColor;
 }
 
 .react-flow__controls-button:hover {
-  background: var(--accent) !important;
+  background: #2b2620;
 }
 
 .react-flow__minimap {
-  background: var(--sidebar) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius-md) !important;
+  background: #1a1714;
+  border: 1px solid #362f28;
+  border-radius: 6px;
 }
 
-/* Decorative motion & reduced-motion accessibility switches */
-[data-motion="off"] *,
-[data-motion="off"] *::before,
-[data-motion="off"] *::after {
-  animation-duration: 0.001ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.001ms !important;
-}
-
+/* Quiet under-the-hood reduced-motion support (no visible toggle clutter) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.001ms;
   }
 }

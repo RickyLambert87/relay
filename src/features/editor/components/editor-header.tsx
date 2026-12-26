@@ -4,7 +4,6 @@ import { useAtom, useAtomValue } from "jotai";
 import { SaveIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ThemeMotionControls } from "@/components/theme-and-motion-provider";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -14,7 +13,6 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
   useSuspenseWorkflow,
   useUpdateWorkflow,
@@ -61,15 +59,15 @@ export const EditorSaveButton = ({ workflowId }: { workflowId: string }) => {
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2.5">
       <span
         className={
           isDirty
-            ? "hidden rounded-full bg-primary/15 px-2.5 py-0.5 text-[11px] font-semibold text-primary sm:inline-flex"
-            : "hidden rounded-full bg-[var(--cat-local-ai)]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--cat-local-ai)] sm:inline-flex"
+            ? "hidden rounded-full border border-primary/45 bg-primary/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-primary uppercase sm:inline-flex"
+            : "hidden rounded-full border border-[var(--cat-local-ai)]/35 bg-[var(--cat-local-ai)]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[var(--cat-local-ai)] uppercase sm:inline-flex"
         }
       >
-        {isDirty ? "● Unsaved changes" : "✓ Saved"}
+        {isDirty ? "Unsaved Changes" : "Locked · Saved"}
       </span>
       <Button
         size="sm"
@@ -144,7 +142,7 @@ export const EditorNameInput = ({ workflowId }: { workflowId: string }) => {
         onChange={(e) => setName(e.target.value)}
         onBlur={handleSave}
         onKeyDown={handleKeyDown}
-        className="h-7 w-auto min-w-[120px] px-2"
+        className="font-display h-8 w-auto min-w-[140px] px-2 text-base font-bold"
       />
     );
   }
@@ -154,7 +152,7 @@ export const EditorNameInput = ({ workflowId }: { workflowId: string }) => {
       <button
         type="button"
         onClick={() => setIsEditing(true)}
-        className="cursor-pointer font-semibold text-foreground transition-colors hover:text-primary"
+        className="font-display cursor-pointer text-base font-bold text-foreground transition-colors hover:text-primary"
       >
         {workflow.name}
       </button>
@@ -168,8 +166,12 @@ export const EditorBreadcrumbs = ({ workflowId }: { workflowId: string }) => {
       <BreadcrumbList>
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
-            <Link prefetch href="/workflows">
-              Workflows
+            <Link
+              prefetch
+              href="/workflows"
+              className="font-display text-xs font-extrabold tracking-[0.14em] text-primary uppercase"
+            >
+              RELAY
             </Link>
           </BreadcrumbLink>
         </BreadcrumbItem>
@@ -182,15 +184,9 @@ export const EditorBreadcrumbs = ({ workflowId }: { workflowId: string }) => {
 
 export const EditorHeader = ({ workflowId }: { workflowId: string }) => {
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-sidebar px-4">
-      <SidebarTrigger />
-      <div className="flex w-full flex-row items-center justify-between gap-x-3">
-        <EditorBreadcrumbs workflowId={workflowId} />
-        <div className="ml-auto flex items-center gap-2">
-          <ThemeMotionControls />
-          <EditorSaveButton workflowId={workflowId} />
-        </div>
-      </div>
+    <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-[var(--console-walnut)] px-5">
+      <EditorBreadcrumbs workflowId={workflowId} />
+      <EditorSaveButton workflowId={workflowId} />
     </header>
   );
 };

@@ -22,7 +22,6 @@ export const ExecuteWorkflowButton = ({
 
   const handleExecute = async () => {
     try {
-      // Auto-save unsaved canvas edits first so the runner never executes a stale snapshot
       if (isDirty && editor) {
         const nodes = editor.getNodes().map((n) => ({
           id: n.id,
@@ -42,7 +41,7 @@ export const ExecuteWorkflowButton = ({
 
       executeWorkflow.mutate({ id: workflowId });
     } catch {
-      // Save mutation already displays an error toast
+      // Save mutation already shows a toast
     }
   };
 
@@ -53,10 +52,10 @@ export const ExecuteWorkflowButton = ({
       size="lg"
       onClick={handleExecute}
       disabled={isBusy}
-      className="shadow-md"
+      className="font-display font-bold shadow-[0_10px_24px_rgba(0,0,0,0.45)]"
     >
       <PlayIcon className="size-4" />
-      {saveWorkflow.isPending ? "Saving…" : "Run Flow"}
+      {saveWorkflow.isPending ? "Saving…" : "Fire Signal"}
     </Button>
   );
 };

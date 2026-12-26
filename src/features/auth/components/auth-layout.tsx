@@ -1,23 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ThemeMotionControls } from "@/components/theme-and-motion-provider";
 
 export const AuthLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="relative flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
-      <div className="absolute top-4 right-4">
-        <ThemeMotionControls />
-      </div>
-      <div className="flex w-full max-w-sm flex-col gap-6">
+    <div className="nocturne-grid flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
+      <div className="flex w-full max-w-[410px] flex-col gap-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 self-center font-semibold tracking-tight"
+          className="flex items-center gap-3 self-center font-semibold tracking-tight"
         >
-          <Image src="/logos/logo.svg" alt="Relay" width={36} height={36} />
+          <Image src="/logos/logo.svg" alt="Relay" width={40} height={40} />
           <div className="flex flex-col leading-tight">
-            <span className="text-base font-bold">Relay</span>
-            <span className="text-[11px] font-normal text-muted-foreground">
-              Obsidian Signal Studio
+            <span className="font-display text-lg font-extrabold tracking-[0.12em] text-primary uppercase">
+              RELAY
+            </span>
+            <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+              Nocturne Console
             </span>
           </div>
         </Link>

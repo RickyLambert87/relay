@@ -5,11 +5,11 @@ import type { NodeStatus } from "./node-status-indicator";
 
 export type NodeCategory = "trigger" | "local-ai" | "cloud-ai" | "action";
 
-const CATEGORY_STRIP: Record<NodeCategory, string> = {
-  trigger: "before:bg-[var(--cat-trigger)]",
-  "local-ai": "before:bg-[var(--cat-local-ai)]",
-  "cloud-ai": "before:bg-[var(--cat-cloud-ai)]",
-  action: "before:bg-[var(--cat-action)]",
+const CATEGORY_TOP_GLOW: Record<NodeCategory, string> = {
+  trigger: "border-t-[var(--cat-trigger)]",
+  "local-ai": "border-t-[var(--cat-local-ai)]",
+  "cloud-ai": "border-t-[var(--cat-cloud-ai)]",
+  action: "border-t-[var(--cat-action)]",
 };
 
 interface BaseNodeProps extends HTMLAttributes<HTMLDivElement> {
@@ -23,17 +23,16 @@ export const BaseNode = forwardRef<HTMLDivElement, BaseNodeProps>(
       ref={ref}
       data-slot="base-node"
       className={cn(
-        "relative overflow-hidden rounded-md border border-border bg-card text-card-foreground shadow-sm transition-colors hover:border-primary/50 hover:bg-accent/50",
-        category &&
-          "pl-1 before:absolute before:inset-y-0 before:left-0 before:w-1 before:content-['']",
-        category && CATEGORY_STRIP[category],
+        "relative overflow-hidden rounded-md border border-[var(--console-umber)] bg-card text-card-foreground shadow-[0_10px_24px_rgba(0,0,0,0.45)] transition-colors hover:border-muted-foreground hover:bg-secondary",
+        category && "border-t-[3px]",
+        category && CATEGORY_TOP_GLOW[category],
         className,
       )}
       {...props}
     >
       {props.children}
       {status === "error" && (
-        <XCircleIcon className="absolute right-1 bottom-1 size-2.5 stroke-[2.5] text-destructive" />
+        <XCircleIcon className="absolute right-1 bottom-1 size-2.5 stroke-[2.5] text-[var(--console-coral-text)]" />
       )}
       {status === "success" && (
         <CheckCircle2Icon className="absolute right-1 bottom-1 size-2.5 stroke-[2.5] text-[var(--cat-local-ai)]" />
@@ -68,7 +67,7 @@ export const BaseNodeHeaderTitle = forwardRef<
   <h3
     ref={ref}
     data-slot="base-node-title"
-    className={cn("select-none flex-1 font-semibold", className)}
+    className={cn("font-display select-none flex-1 font-bold", className)}
     {...props}
   />
 ));

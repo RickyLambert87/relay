@@ -3,6 +3,7 @@
 import { createId } from "@paralleldrive/cuid2";
 import { useReactFlow } from "@xyflow/react";
 import { CpuIcon, GlobeIcon, MousePointerIcon, SearchIcon } from "lucide-react";
+import Image from "next/image";
 import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
@@ -30,7 +31,7 @@ const ALL_NODES: NodeTypeOption[] = [
   {
     type: NodeType.MANUAL_TRIGGER,
     label: "Manual Trigger",
-    description: "Run the workflow on demand from the canvas toolbar",
+    description: "Fire the workflow on demand from the broadcast desk",
     category: "Triggers",
     accentVar: "var(--cat-trigger)",
     icon: MousePointerIcon,
@@ -195,11 +196,17 @@ export function NodeSelector({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetTrigger asChild>{children}</SheetTrigger>
-      <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
+      <SheetContent
+        side="right"
+        className="w-full overflow-y-auto border-l border-[var(--console-umber)] bg-[var(--console-walnut)] sm:max-w-md"
+      >
         <SheetHeader>
-          <SheetTitle>Add a node to your flow</SheetTitle>
+          <SheetTitle className="font-display text-lg">
+            Patch Channel
+          </SheetTitle>
           <SheetDescription>
-            Choose a trigger, Local Mac AI model, cloud model, or action.
+            Add a trigger, private Local Mac AI model, cloud model, or outbound
+            action to your console deck.
           </SheetDescription>
         </SheetHeader>
 
@@ -209,8 +216,8 @@ export function NodeSelector({
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search nodes (e.g. Local AI, Stripe, Slack)..."
-              className="pl-8"
+              placeholder="Search channels (e.g. Ollama, Stripe, Slack)..."
+              className="bg-background pl-8"
             />
           </div>
         </div>
@@ -219,10 +226,10 @@ export function NodeSelector({
           {groupedNodes.map((group, idx) => (
             <div key={group.category} className="space-y-2">
               {idx > 0 && <Separator />}
-              <p className="pt-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="pt-1 font-mono text-[10.5px] font-semibold uppercase tracking-widest text-primary">
                 {group.category}
               </p>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 {group.items.map((nodeType) => {
                   const Icon = nodeType.icon;
 
@@ -231,24 +238,22 @@ export function NodeSelector({
                       key={nodeType.type}
                       type="button"
                       onClick={() => handleNodeSelect(nodeType)}
-                      className="group relative flex w-full items-center gap-4 overflow-hidden rounded-md border border-border bg-card px-4 py-3 text-left transition-colors hover:border-primary/60 hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-primary"
+                      style={{ borderTopColor: nodeType.accentVar }}
+                      className="flex min-h-[56px] w-full items-center gap-3.5 rounded-md border border-[var(--console-umber)] border-t-[3px] bg-card px-3.5 py-3 text-left transition-colors hover:border-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary"
                     >
-                      <span
-                        className="absolute inset-y-0 left-0 w-1"
-                        style={{ backgroundColor: nodeType.accentVar }}
-                        aria-hidden="true"
-                      />
                       {typeof Icon === "string" ? (
-                        <img
+                        <Image
                           src={Icon}
                           alt={nodeType.label}
+                          width={20}
+                          height={20}
                           className="size-5 shrink-0 rounded-sm object-contain"
                         />
                       ) : (
                         <Icon className="size-5 shrink-0 text-foreground" />
                       )}
                       <div className="flex min-w-0 flex-col">
-                        <span className="text-sm font-medium text-foreground">
+                        <span className="font-display text-sm font-bold text-foreground">
                           {nodeType.label}
                         </span>
                         <span className="text-xs text-muted-foreground">
@@ -263,8 +268,8 @@ export function NodeSelector({
           ))}
 
           {groupedNodes.length === 0 && (
-            <p className="py-8 text-center text-sm text-muted-foreground">
-              No matching nodes found for &ldquo;{query}&rdquo;.
+            <p className="py-8 text-center font-mono text-xs text-muted-foreground">
+              No matching channels for &ldquo;{query}&rdquo;.
             </p>
           )}
         </div>

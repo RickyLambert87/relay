@@ -20,8 +20,8 @@ export const SpinnerLoadingIndicator = ({
 }) => {
   return (
     <div className="relative">
-      <StatusBorder className="border-primary/40">{children}</StatusBorder>
-      <div className="absolute inset-0 z-50 rounded-[7px] bg-background/50 backdrop-blur-sm" />
+      <StatusBorder className="border-primary/50">{children}</StatusBorder>
+      <div className="absolute inset-0 z-50 rounded-[7px] bg-background/55 backdrop-blur-sm" />
       <div className="absolute inset-0 z-50">
         <span className="absolute left-[calc(50%-1.25rem)] top-[calc(50%-1.25rem)] inline-block h-10 w-10 animate-ping rounded-full bg-primary/20" />
         <LoaderCircle className="absolute left-[calc(50%-0.75rem)] top-[calc(50%-0.75rem)] size-6 animate-spin text-primary" />
@@ -46,7 +46,7 @@ export const BorderLoadingIndicator = ({
             className,
           )}
         >
-          <div className="relay-border-spinner rounded-full bg-[conic-gradient(from_0deg_at_50%_50%,_rgba(245,158,11,0.75)_0deg,_rgba(245,158,11,0)_360deg)]" />
+          <div className="relay-border-spinner rounded-full bg-[conic-gradient(from_0deg_at_50%_50%,_rgba(224,145,50,0.85)_0deg,_rgba(224,145,50,0)_360deg)]" />
         </div>
       </div>
       {children}
@@ -97,14 +97,16 @@ export const NodeStatusIndicator = ({
     case "success":
       return (
         <StatusBorder
-          className={cn("border-[var(--cat-local-ai)]/70", className)}
+          className={cn("border-[var(--cat-local-ai)]/75", className)}
         >
           {children}
         </StatusBorder>
       );
     case "error":
       return (
-        <StatusBorder className={cn("border-destructive/75", className)}>
+        <StatusBorder
+          className={cn("border-[var(--console-coral-text)]/80", className)}
+        >
           {children}
         </StatusBorder>
       );

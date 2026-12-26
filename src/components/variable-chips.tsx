@@ -9,10 +9,6 @@ interface VariableChipsProps {
   onInsert: (token: string) => void;
 }
 
-/**
- * Displays clickable {{variable}} pills discovered from upstream nodes in the
- * active canvas so users do not need to memorise Handlebars paths.
- */
 export function VariableChips({ currentNodeId, onInsert }: VariableChipsProps) {
   const { getNodes } = useReactFlow();
 
@@ -76,7 +72,7 @@ export function VariableChips({ currentNodeId, onInsert }: VariableChipsProps) {
           key={token}
           type="button"
           onClick={() => onInsert(token)}
-          className="rounded-md border border-border bg-secondary/70 px-2 py-0.5 font-mono text-[11px] text-primary transition-colors hover:border-primary/60 hover:bg-primary/10"
+          className="rounded border border-[var(--console-umber)] bg-card px-2 py-1 font-mono text-[10.5px] text-primary transition-colors hover:border-primary hover:bg-primary/15"
         >
           {token}
         </button>

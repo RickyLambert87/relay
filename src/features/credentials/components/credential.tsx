@@ -127,7 +127,7 @@ export const CredentialForm = ({ initialData }: CredentialFormProps) => {
   return (
     <>
       {modal}
-      <Card className="shadow-none">
+      <Card className="border-border bg-[var(--console-walnut)] shadow-none">
         <CardHeader>
           <CardTitle>{isEdit ? "Edit Credential" : "Add Credential"}</CardTitle>
           <CardDescription>

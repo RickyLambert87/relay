@@ -42,7 +42,7 @@ export const CredentialsSearch = () => {
     <EntitySearch
       value={searchValue}
       onChange={onSearchChange}
-      placeholder="Search credentials"
+      placeholder="Filter vault..."
     />
   );
 };
@@ -63,10 +63,10 @@ export const CredentialsList = () => {
 export const CredentialsHeader = ({ disabled }: { disabled?: boolean }) => {
   return (
     <EntityHeader
-      title="Credentials Vault"
-      description="Write-only encrypted API keys and private Local Mac AI endpoints"
+      title="Encrypted Vault"
+      description="Write-only AES-256 keys and private Local Mac AI endpoints"
       newButtonHref="/credentials/new"
-      newButtonLabel="Add credential"
+      newButtonLabel="Store secret"
       disabled={disabled}
     />
   );
@@ -103,11 +103,11 @@ export const CredentialsContainer = ({
 };
 
 export const CredentialsLoading = () => {
-  return <LoadingView message="Loading credentials..." />;
+  return <LoadingView message="Opening encrypted vault..." />;
 };
 
 export const CredentialsError = () => {
-  return <ErrorView message="Error loading credentials" />;
+  return <ErrorView message="Error loading encrypted vault" />;
 };
 
 export const CredentialsEmpty = () => {
@@ -120,7 +120,7 @@ export const CredentialsEmpty = () => {
   return (
     <EmptyView
       onNew={handleCreate}
-      message="You haven't added any credentials yet. Add an AI API key or local Ollama endpoint to get started."
+      message="No secrets stored yet. Add an AI API key or private 127.0.0.1 Ollama endpoint."
     />
   );
 };
@@ -146,13 +146,13 @@ export const CredentialItem = ({ data }: { data: CredentialPublicItem }) => {
       title={data.name}
       subtitle={
         <>
-          {data.type === CredentialType.LOCAL_AI ? "Local Mac AI" : data.type}{" "}
+          {data.type === CredentialType.LOCAL_AI ? "LOCAL_AI" : data.type}{" "}
           &bull; Updated{" "}
           {formatDistanceToNow(data.updatedAt, { addSuffix: true })}
         </>
       }
       image={
-        <div className="flex size-8 items-center justify-center rounded-md bg-secondary">
+        <div className="flex size-9 items-center justify-center rounded-md border border-[var(--console-umber)] bg-card">
           {logo ? (
             <Image src={logo} alt={data.type} width={18} height={18} />
           ) : (
@@ -161,8 +161,8 @@ export const CredentialItem = ({ data }: { data: CredentialPublicItem }) => {
         </div>
       }
       actions={
-        <span className="hidden rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground sm:inline-flex">
-          Write-only ✓
+        <span className="hidden rounded bg-[var(--cat-local-ai)]/15 px-2.5 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--cat-local-ai)] sm:inline-flex">
+          Write-Only ✓
         </span>
       }
       onRemove={handleRemove}

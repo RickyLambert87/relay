@@ -1,12 +1,12 @@
-# Relay — Obsidian Signal Studio
+# Relay — Nocturne Console
 
-**Relay** is a visual workflow automation workbench built with Next.js 15, React Flow, PostgreSQL (Prisma), Better Auth, Inngest, and the Vercel AI SDK. It lets you connect triggers, **private Local Mac AI (Ollama / LM Studio)**, cloud AI models (OpenAI, Anthropic, Google Gemini), HTTP APIs, Discord, and Slack on a visual canvas.
+**Relay** is an analog-inspired visual workflow automation console built with Next.js 15, React Flow, PostgreSQL (Prisma), Better Auth, Inngest, and the Vercel AI SDK. It lets you connect triggers, **private Local Mac AI (Ollama / LM Studio)**, cloud AI models (OpenAI, Anthropic, Google Gemini), HTTP APIs, Discord, and Slack on a warm espresso-and-brass signal deck.
 
 ---
 
 ## What Changed From the Original Archive (`nodebase-n8n`)
 
-- **New Identity & Theme:** Rebuilt as **Relay — Obsidian Signal Studio** with custom SVG branding, working Dark (`Obsidian`) and Light (`Warm Alabaster`) themes, an explicit **Motion: On / Off** accessibility switch, and colour-coded node category bars.
+- **New Identity & Theme:** Rebuilt as **Relay — Nocturne Console** with a custom Rotary Brass Dial SVG mark, warm roasted espresso (`#12100E`), smoked walnut (`#1A1714`), gunmetal bronze (`#221E1A`), tungsten brass (`#E09132`), and phosphor mint (`#52C98A`) palette, `Syne` + `Manrope` + `Azeret Mono` Google Fonts, compact 80px broadcast channel-strip dock, vertical VU-meter execution cards, and quiet under-the-hood `prefers-reduced-motion` support.
 - **Local Mac AI Support:** Added a dedicated **Local Mac AI** node (`LOCAL_AI`) for private, zero-cost Ollama (`127.0.0.1:11434/v1`) and LM Studio / MLX (`127.0.0.1:1234/v1`) inference, plus model selectors on OpenAI, Anthropic, and Gemini nodes.
 - **Security Hardening:**
   - Stripped the hardcoded third-party Sentry DSN, AI prompt exfiltration, and demo crash routes (`/sentry-example-page`, `/api/sentry-example-api`).

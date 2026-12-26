@@ -30,11 +30,11 @@ import { WorkflowRealtimeProvider } from "./workflow-realtime-context";
 import "@xyflow/react/dist/style.css";
 
 export const EditorLoading = () => {
-  return <LoadingView message="Loading canvas..." />;
+  return <LoadingView message="Warming console deck..." />;
 };
 
 export const EditorError = () => {
-  return <ErrorView message="Error loading workflow editor" />;
+  return <ErrorView message="Error loading signal desk" />;
 };
 
 export const Editor = ({ workflowId }: { workflowId: string }) => {
@@ -118,12 +118,12 @@ export const Editor = ({ workflowId }: { workflowId: string }) => {
         >
           <Background
             variant={BackgroundVariant.Dots}
-            gap={22}
+            gap={24}
             size={1.25}
             color="var(--canvas-dot)"
           />
           <Controls />
-          <MiniMap />
+          <MiniMap nodeColor="#2b2620" maskColor="rgba(18, 16, 14, 0.7)" />
           <Panel position="top-right">
             <AddNodeButton />
           </Panel>

@@ -73,10 +73,10 @@ export const WorkflowsHeader = ({ disabled }: { disabled?: boolean }) => {
     <>
       {modal}
       <EntityHeader
-        title="Workflows"
-        description="Create and manage your workflows"
+        title="Signal Channels"
+        description="Build and route automated local & cloud workflow decks"
         onNew={handleCreate}
-        newButtonLabel="New workflow"
+        newButtonLabel="New flow"
         disabled={disabled}
         isCreating={createWorkflow.isPending}
       />
@@ -168,8 +168,8 @@ export const WorkflowItem = ({ data }: { data: Workflow }) => {
         </>
       }
       image={
-        <div className="size-8 flex items-center justify-center">
-          <WorkflowIcon className="size-5 text-muted-foreground" />
+        <div className="flex size-9 items-center justify-center rounded-md border border-[var(--console-umber)] bg-card">
+          <WorkflowIcon className="size-4 text-primary" />
         </div>
       }
       onRemove={handleRemove}
