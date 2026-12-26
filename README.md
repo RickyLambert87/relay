@@ -1,14 +1,85 @@
-# Relay
+<div align="center">
+  <img src="./docs/logo.svg" alt="Relay Rotary Brass Dial logo" width="56" height="56" />
+  <h1>Relay</h1>
+  <p><strong>Visual workflow automation studio for private Local Mac AI, cloud models, signed webhooks, and live signal telemetry.</strong></p>
+  <p>
+    <a href="https://rickylambert87.github.io/relay/"><strong>▶ Try the Live Interactive Preview</strong></a>
+    &nbsp;·&nbsp;
+    <a href="#feature-tour">Feature Tour</a>
+    &nbsp;·&nbsp;
+    <a href="#built-in-nodes">Built-In Nodes</a>
+    &nbsp;·&nbsp;
+    <a href="#step-by-step-local-setup">Local Setup</a>
+    &nbsp;·&nbsp;
+    <a href="#environment-variables-guide-plain-english-walkthrough">Environment Guide</a>
+  </p>
+</div>
 
-**Live Interactive Preview:** [https://rickylambert87.github.io/relay/](https://rickylambert87.github.io/relay/)
+<br />
 
-**Relay** is a visual workflow automation studio for connecting triggers, private Local Mac AI models, cloud AI providers, HTTP APIs, Discord, and Slack on an interactive node canvas.
+![Relay Broadcast Signal Desk — interactive workflow canvas with Google Form trigger, Local Mac AI (Ollama Qwen 2.5), Claude Sonnet 4.5, Discord and Slack dispatch, clickable variable chips, and live VU telemetry](./docs/screenshots/relay-desk.png)
 
-Built with the **Nocturne Console** visual design system, Relay lets you design multi-step automations, store encrypted credentials, run workflows on demand or via signed webhooks, and monitor every execution in real time.
+**Relay** is a visual workflow automation studio designed around the **Nocturne Console** interface — pairing warm espresso-and-brass hardware styling with interactive node routing, private **Local Mac AI** (`Ollama` and `LM Studio` over `127.0.0.1`), cloud AI providers, write-only AES-256 secret storage, signed webhooks, and live execution monitoring.
+
+> **Want to explore Relay without installing anything?**  
+> Open the [Live Interactive Preview](https://rickylambert87.github.io/relay/) directly in your browser on desktop or mobile — click **▶ Fire Signal** to watch signals route through the channels, click any node to inspect its settings, or explore **Flows**, **Vault**, and **VU Log**.
 
 ---
 
-## Features
+## Feature Tour
+
+### 1. Broadcast Signal Desk — Visual Canvas, Local Mac AI & Live Telemetry
+Shown in the hero console above, the **Desk** brings workflow design and inspection into one unified workspace:
+- **Interactive Node Wiring:** Connect triggers, Local Mac AI (`127.0.0.1`), cloud AI models, HTTP requests, Discord, and Slack on a snap-to-grid canvas with automatic saving before runs.
+- **Clickable `{{variable}}` Chips:** Insert dynamic values from previous steps (such as `{{googleForm.respondentEmail}}` or `{{json googleForm.responses}}`) with a single click — no memorising syntax.
+- **Live Signal Telemetry:** Click **▶ Fire Signal** and watch each channel illuminate with per-node millisecond timings and real-time horizontal VU bars.
+
+---
+
+### 2. Signal Channels (`Flows`) — Manage All Automations in One View
+Search, filter, create, and launch saved workflows with clear visibility into each channel's trigger source, connected steps, and latest run status.
+
+![Relay Signal Channels view showing saved workflows, trigger badges, step counts, and run statuses](./docs/screenshots/relay-flows.png)
+
+---
+
+### 3. Encrypted Credentials Vault — Write-Only AES-256 Secret Storage
+Store API keys for OpenAI, Anthropic, and Google Gemini alongside loopback endpoints for Local Mac AI. Secrets are encrypted on the server with **AES-256** and are **write-only** — once saved, raw key strings are never sent back to the browser.
+
+![Relay Encrypted Vault showing write-only AES-256 credentials for Local Ollama, Anthropic Production, and Google Gemini Studio](./docs/screenshots/relay-vault.png)
+
+---
+
+### 4. VU Execution Log — Real-Time Statuses & Outbound Security Guard
+Every run is recorded with studio-inspired vertical VU duration bars, live polling for active runs, full JSON outputs, and clear error diagnostics — including built-in **SSRF protection** that blocks outbound HTTP requests to private or cloud-metadata IPs before they leave your server.
+
+![Relay VU Execution Log showing live running polling, completed signal timings, and an SSRF_BLOCKED outbound protection trace](./docs/screenshots/relay-vu-log.png)
+
+---
+
+### 5. Responsive Mobile Control Deck
+Check active workflows, inspect channel timings, and fire signals smoothly from a phone without horizontal scrolling.
+
+<table>
+  <tr>
+    <td width="320" align="center">
+      <img src="./docs/screenshots/relay-mobile.png" alt="Relay Nocturne Console responsive mobile layout showing top channel bar and stacked workflow cards" width="290" />
+    </td>
+    <td valign="top">
+      <br />
+      <strong>Designed down to 390px viewports</strong>
+      <ul>
+        <li><strong>Compact Top Channel Bar:</strong> Quick one-tap switching between <code>DESK</code>, <code>FLOWS</code>, <code>VAULT</code>, <code>VU LOG</code>, and <code>AUTH</code>.</li>
+        <li><strong>Stacked Rack Modules:</strong> Workflow steps flow into clean vertical cards with 44px+ touch targets and crisp status badges.</li>
+        <li><strong>Live Preview Anywhere:</strong> Open <a href="https://rickylambert87.github.io/relay/">rickylambert87.github.io/relay</a> on your phone to test the responsive deck directly.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Core Capabilities
 
 - **Visual Node Canvas:** Drag, connect, and configure triggers and action nodes on an interactive React Flow canvas with snap-to-grid alignment, unsaved-change tracking, and automatic saving before runs.
 - **Private Local Mac AI:** Run local models directly on your Mac via **Ollama** (`127.0.0.1:11434/v1`) or **LM Studio / MLX** (`127.0.0.1:1234/v1`) at zero API cost.
@@ -54,6 +125,7 @@ Built with the **Nocturne Console** visual design system, Relay lets you design 
 ## Project Structure
 
 ```text
+docs/                        # Live interactive GitHub Pages preview and README screenshots
 prisma/
   schema.prisma              # Database models (User, Workflow, Node, Connection, Credential, Execution)
   migrations/                # PostgreSQL migration history
